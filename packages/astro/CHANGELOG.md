@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.0.0-alpha.9](https://github.com/grantcodes/postr/compare/astro-v0.1.0-alpha.9...astro-v1.0.0-alpha.9) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** all packages now require Node.js 26 or later.
+
+### Miscellaneous Chores
+
+* **deps:** require Node.js 26 LTS ([4403c0e](https://github.com/grantcodes/postr/commit/4403c0e59c375c1dd68d8c3aaf1f1cb870986815))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @postr/core bumped to 2.0.0-alpha.9
+  * peerDependencies
+    * @postr/core bumped to 2.0.0-alpha.9
+
 ## [0.1.0-alpha.9](https://github.com/grantcodes/postr/compare/astro-v0.1.0-alpha.8...astro-v0.1.0-alpha.9) (2026-11-21)
 
 
