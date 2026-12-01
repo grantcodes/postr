@@ -36,7 +36,7 @@ Documentation: [postr.dev](https://postr.dev) — [getting started](docs/guide/g
 
 ## Development
 
-A pnpm workspace (Node.js 26+, pnpm 11+). All code is strict TypeScript; tests use Node's
+A pnpm workspace (Node.js 26+, pnpm 12+). All code is strict TypeScript; tests use Node's
 built-in runner and run the `.ts` sources directly.
 
 ```bash

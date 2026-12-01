@@ -2,7 +2,7 @@ packages:
   # All publishable packages under packages/*
   - 'packages/*'
 
-# pnpm v11 stores project-level config in this file rather than .npmrc or
+# pnpm v11+ stores project-level config in this file rather than .npmrc or
 # the deprecated "pnpm" key in package.json.
 # See https://pnpm.io/settings
 
