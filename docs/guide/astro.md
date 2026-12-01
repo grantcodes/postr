@@ -11,7 +11,7 @@ It has two loaders:
 npm install @postr/astro@alpha
 ```
 
-It needs Astro 6 or later and Node.js 24 or later.
+It needs Astro 6 or later and Node.js 26 or later.
 
 ## Choosing a source
 

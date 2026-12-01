@@ -49,7 +49,7 @@
 
 ## Env and compatibility
 
-- Node 24+ (`.node-version`, `engines`); `node:sqlite` and TS type stripping are required.
+- Node 26+ (`.node-version`, `engines`); `node:sqlite` and TS type stripping are required.
 - `sharp` is an optional peer of core (only for `media.imageSizes`) and a dependency of the Instagram syndicator.
 
 ## Vite+ (`vp`) awareness

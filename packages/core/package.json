@@ -43,7 +43,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
+    "@types/node": "^26.6.11",
     "drizzle-kit": "1.0.0-rc.5",
     "fast-check": "^4.10.2",
     "sharp": "^0.35.5",
@@ -58,7 +58,7 @@
     }
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "packageManager": "pnpm@11.3.0"
 }
