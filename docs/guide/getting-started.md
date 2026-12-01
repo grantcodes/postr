@@ -6,7 +6,7 @@
 npm install @postr/core
 ```
 
-Requires Node.js 24 or later (postr uses the built-in `node:sqlite`).
+Requires Node.js 26 or later (postr uses the built-in `node:sqlite`).
 
 ## Usage
 

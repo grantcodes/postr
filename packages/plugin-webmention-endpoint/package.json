@@ -27,13 +27,13 @@
   },
   "devDependencies": {
     "@postr/core": "workspace:^",
-    "@types/node": "^24.19.2",
+    "@types/node": "^26.6.11",
     "typescript": "^7.0.2"
   },
   "peerDependencies": {
     "@postr/core": "workspace:^"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   }
 }
