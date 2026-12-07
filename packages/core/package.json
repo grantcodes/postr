@@ -59,6 +59,5 @@
   },
   "engines": {
     "node": ">=26"
-  },
-  "packageManager": "pnpm@11.3.0"
+  }
 }
