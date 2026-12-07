@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.0-alpha.10](https://github.com/grantcodes/postr/compare/core-v2.0.0-alpha.9...core-v2.0.0-alpha.10) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** update hono to 4.13.23 and @hono/node-server to 2.1.11 ([4a1832f](https://github.com/grantcodes/postr/commit/4a1832f0475ab03f3b2704c8bf911533365f18fc))
+
 ## [2.0.0-alpha.9](https://github.com/grantcodes/postr/compare/core-v2.0.0-alpha.8...core-v2.0.0-alpha.9) (2026-12-01)
 
 
