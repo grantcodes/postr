@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { createPostr, type PostrOptions } from '@postr/core'
+import { createPostr, type Postr, type PostrOptions } from '@postr/core'
 import type { LoaderContext } from 'astro/loaders'
 import { postSchema } from '../src/index.ts'
 
@@ -7,7 +7,7 @@ export const siteUrl = 'https://example.com'
 export const endpointUrl = 'https://example.com/micropub'
 export const token = 'test-token'
 
-export function testPostr(options: Partial<PostrOptions> = {}) {
+export function testPostr(options: Partial<PostrOptions> = {}): Postr {
   return createPostr({
     siteUrl,
     endpointUrl,

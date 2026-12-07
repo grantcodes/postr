@@ -27,7 +27,7 @@
   },
   "dependencies": {
     "instagram-private-api": "^1.46.1",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@postr/core": "workspace:^",

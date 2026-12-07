@@ -34,7 +34,7 @@
   "devDependencies": {
     "@postr/core": "workspace:^",
     "@types/node": "^26.6.11",
-    "astro": "^7.4.5",
+    "astro": "^7.4.14",
     "typescript": "^7.0.2"
   },
   "peerDependencies": {
