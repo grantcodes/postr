@@ -17,9 +17,9 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@hono/node-server": "^2.1.6",
+    "@hono/node-server": "^2.1.11",
     "@types/node": "^26.6.11",
-    "hono": "^4.13.16",
+    "hono": "^4.13.23",
     "publint": "^0.3.25",
     "typescript": "^7.0.2",
     "vite-plus": "^1.9.0",
