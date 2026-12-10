@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.0-alpha.11](https://github.com/grantcodes/postr/compare/core-v2.0.0-alpha.10...core-v2.0.0-alpha.11) (2026-12-10)
+
+
+### Features
+
+* **core:** verify IndieAuth tokens by introspection ([a6c49db](https://github.com/grantcodes/postr/commit/a6c49dbb7dcab9f117c0d1c8f5ff62af00407784))
+* **core:** verify IndieAuth tokens by introspection ([a5c9715](https://github.com/grantcodes/postr/commit/a5c9715aaebf0f51a1901645891ddc57aa83d067))
+
 ## [2.0.0-alpha.10](https://github.com/grantcodes/postr/compare/core-v2.0.0-alpha.9...core-v2.0.0-alpha.10) (2026-12-07)
 
 

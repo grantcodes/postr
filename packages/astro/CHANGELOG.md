@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0-alpha.11](https://github.com/grantcodes/postr/compare/astro-v1.0.0-alpha.10...astro-v1.0.0-alpha.11) (2026-12-10)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @postr/core bumped to 2.0.0-alpha.11
+  * peerDependencies
+    * @postr/core bumped to 2.0.0-alpha.11
+
 ## [1.0.0-alpha.10](https://github.com/grantcodes/postr/compare/astro-v1.0.0-alpha.9...astro-v1.0.0-alpha.10) (2026-12-07)
 
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0-alpha.11](https://github.com/grantcodes/postr/compare/syndicator-telegram-v2.0.0-alpha.10...syndicator-telegram-v2.0.0-alpha.11) (2026-12-10)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @postr/core bumped to 2.0.0-alpha.11
+  * peerDependencies
+    * @postr/core bumped to 2.0.0-alpha.11
+
 ## [2.0.0-alpha.10](https://github.com/grantcodes/postr/compare/syndicator-telegram-v2.0.0-alpha.9...syndicator-telegram-v2.0.0-alpha.10) (2026-12-07)
 
 
