@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { describe, it } from 'node:test'
+import { exportJWK, generateKeyPair, SignJWT, type JWTPayload } from 'jose'
 import { endpointUrl, fakeFetch, json, micropub, siteUrl, tempDir, testPostr } from './helpers.ts'
 
 describe('Micropub auth', () => {
@@ -44,6 +45,134 @@ describe('Micropub auth', () => {
     })
     assert.equal(deleted.status, 401)
     assert.equal((await deleted.json()).error, 'insufficient_scope')
+  })
+
+  it('verifies tokens by introspection', async () => {
+    const now = Math.floor(Date.now() / 1000)
+    const answers: Record<string, unknown> = {
+      good: { active: true, me: `${siteUrl}/`, scope: 'create', client_id: 'app', exp: now + 60 },
+      inactive: { active: false },
+      expired: { active: true, me: `${siteUrl}/`, scope: 'create', exp: now - 60 },
+      other: { active: true, me: 'https://other.example/', scope: 'create' },
+      'not-json': 'oops',
+    }
+    const tokenFetch = fakeFetch({
+      'https://auth.example/introspect': async (req) => {
+        if (req.headers.get('authorization') !== 'Bearer secret') {
+          return new Response('', { status: 401 })
+        }
+        const token = new URLSearchParams(await req.text()).get('token') ?? ''
+        const answer = answers[token]
+        return typeof answer === 'string' ? new Response(answer) : Response.json(answer)
+      },
+    })
+    const auth = { introspectionEndpoint: 'https://auth.example/introspect' }
+    const postr = testPostr({
+      auth: { ...auth, introspectionToken: 'secret' },
+      fetch: tokenFetch,
+    })
+
+    assert.equal((await micropub(postr, '', { token: 'good' })).status, 200)
+    for (const token of ['inactive', 'expired', 'other', 'not-json']) {
+      const res = await micropub(postr, '', { token })
+      assert.equal(res.status, 403, token)
+      assert.equal((await res.json()).error, 'forbidden')
+    }
+    const request = tokenFetch.requests[0]
+    assert.equal(request?.method, 'POST')
+    assert.equal(request?.headers.get('accept'), 'application/json')
+
+    const noCredential = testPostr({ auth, fetch: tokenFetch })
+    const res = await micropub(noCredential, '', { token: 'good' })
+    assert.equal(res.status, 403)
+    assert.deepEqual(await res.json(), {
+      error: 'forbidden',
+      error_description: 'Invalid access token',
+    })
+  })
+
+  it('discovers the introspection endpoint from the site', async () => {
+    const tokenFetch = fakeFetch({
+      [`${siteUrl}/`]: () =>
+        new Response('<link rel="indieauth-metadata" href="/meta"><p>Home</p>', {
+          headers: { 'content-type': 'text/html' },
+        }),
+      [`${siteUrl}/meta`]: () =>
+        Response.json({
+          issuer: 'https://auth.example/',
+          introspection_endpoint: 'https://auth.example/introspect',
+        }),
+      'https://auth.example/introspect': () =>
+        Response.json({ active: true, me: siteUrl, scope: 'create' }),
+    })
+    const postr = testPostr({
+      auth: { discover: true, introspectionToken: 'secret' },
+      fetch: tokenFetch,
+    })
+
+    assert.equal((await micropub(postr, '', { token: 'a' })).status, 200)
+    assert.equal((await micropub(postr, '', { token: 'b' })).status, 200)
+    assert.deepEqual(
+      tokenFetch.requests.map((req) => req.url),
+      [
+        `${siteUrl}/`,
+        `${siteUrl}/meta`,
+        'https://auth.example/introspect',
+        'https://auth.example/introspect',
+      ]
+    )
+  })
+
+  it("verifies JWT access tokens with the issuer's keys", async () => {
+    const issuer = 'https://auth.example/s/site/'
+    const { privateKey, publicKey } = await generateKeyPair('RS256')
+    const jwk = { ...(await exportJWK(publicKey)), kid: 'k1', alg: 'RS256' }
+    const exp = Math.floor(Date.now() / 1000) + 3600
+    const sign = (claims: JWTPayload, header = {}, key = privateKey) =>
+      new SignJWT({
+        iss: issuer,
+        aud: endpointUrl,
+        exp,
+        me: `${siteUrl}/`,
+        scope: 'create',
+        ...claims,
+      })
+        .setProtectedHeader({ alg: 'RS256', kid: 'k1', typ: 'at+jwt', ...header })
+        .sign(key)
+    const tokenFetch = fakeFetch({
+      'https://auth.example/.well-known/oauth-authorization-server/s/site': () =>
+        Response.json({ issuer, jwks_uri: 'https://auth.example/jwks' }),
+      'https://auth.example/jwks': () => Response.json({ keys: [jwk] }),
+    })
+    const postr = testPostr({ auth: { issuer }, fetch: tokenFetch })
+    const status = async (token: string) => (await micropub(postr, '', { token })).status
+
+    assert.equal(await status(await sign({})), 200)
+    assert.equal(await status(await sign({ aud: siteUrl })), 200)
+    assert.equal(await status(await sign({ aud: 'https://other.example/micropub' })), 403)
+    assert.equal(await status(await sign({ iss: 'https://auth.example/s/other/' })), 403)
+    assert.equal(await status(await sign({ exp: Math.floor(Date.now() / 1000) - 60 })), 403)
+    assert.equal(await status(await sign({ me: 'https://other.example/' })), 403)
+    assert.equal(await status(await sign({}, { typ: 'JWT' })), 403)
+    const { privateKey: otherKey } = await generateKeyPair('RS256')
+    assert.equal(await status(await sign({}, {}, otherKey)), 403)
+    assert.equal(await status('opaque'), 403)
+  })
+
+  it('rejects tokens when the verifier fails', async () => {
+    const failing = Object.assign(() => Promise.reject(new TypeError('fetch failed')), {
+      requests: [],
+    }) as unknown as typeof fetch
+    for (const auth of [
+      { tokenEndpoint: 'https://tokens.example/token' },
+      { introspectionEndpoint: 'https://auth.example/introspect' },
+      { issuer: 'https://auth.example/' },
+      { verify: () => Promise.reject(new Error('boom')) },
+    ]) {
+      const res = await micropub(testPostr({ auth, fetch: failing }), '', { token: 'secret' })
+      assert.equal(res.status, 403)
+      assert.equal((await res.json()).error_description, 'Invalid access token')
+    }
   })
 
   it('accepts access_token in a form body', async () => {

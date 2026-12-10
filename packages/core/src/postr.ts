@@ -100,7 +100,12 @@ export function createPostr(options: PostrOptions) {
   const app = createMicropubApp({
     posts,
     media,
-    authenticate: createAuthenticator(options.auth, siteUrl, fetchFn),
+    authenticate: createAuthenticator(options.auth, {
+      siteUrl,
+      endpointUrl: options.endpointUrl,
+      fetchFn,
+      log,
+    }),
     endpointUrl: options.endpointUrl,
     readOnly,
     postTypes,

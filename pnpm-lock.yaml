@@ -273,6 +273,9 @@ importers:
       hono:
         specifier: ^4.13.23
         version: 4.13.23
+      jose:
+        specifier: ^6.2.19
+        version: 6.2.19
       linkedom:
         specifier: ^0.18.15
         version: 0.18.15
@@ -2805,6 +2808,9 @@ packages:
 
   isstream@0.1.2:
     resolution: {integrity: sha512-Yljz7ffyPbrLpLngrMtZ7NduUgVvi6wG9RJ9IUcyCd59YQ911PBJphODUcbOVbqYfxe1wuYf/LJ8PauMRwsM/g==}
+
+  jose@6.2.19:
+    resolution: {integrity: sha512-NnThKzdK4dJTUQOBoMB0bF3Xmw4EtbFTo4xzeLaoBwcuOdBVDQcKB3/86DUTWjVMXkZOdaqZVo2OU6DllhS+9Q==}
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -5730,6 +5736,8 @@ snapshots:
   is-typedarray@1.0.0: {}
 
   isstream@0.1.2: {}
+
+  jose@6.2.19: {}
 
   js-tokens@4.0.0: {}
 

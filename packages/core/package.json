@@ -37,6 +37,7 @@
     "drizzle-orm": "1.0.0-rc.5",
     "file-type": "^22.3.0",
     "hono": "^4.13.23",
+    "jose": "^6.2.19",
     "linkedom": "^0.18.15",
     "marked": "^18.4.0",
     "microformats-parser": "^2.0.6",
