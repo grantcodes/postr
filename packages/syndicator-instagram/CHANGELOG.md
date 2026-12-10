@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0-alpha.11](https://github.com/grantcodes/postr/compare/syndicator-instagram-v3.0.0-alpha.10...syndicator-instagram-v3.0.0-alpha.11) (2026-12-10)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @postr/core bumped to 2.0.0-alpha.11
+  * peerDependencies
+    * @postr/core bumped to 2.0.0-alpha.11
+
 ## [3.0.0-alpha.10](https://github.com/grantcodes/postr/compare/syndicator-instagram-v3.0.0-alpha.9...syndicator-instagram-v3.0.0-alpha.10) (2026-12-07)
 
 
