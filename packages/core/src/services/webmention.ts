@@ -1,9 +1,10 @@
 import { mf2 } from 'microformats-parser'
 
-function linkHeaderEndpoint(header: string | null, base: string): string | undefined {
+function linkHeaderEndpoint(header: string | null, base: string, rel: string) {
+  const relPattern = new RegExp(`rel\\s*=\\s*"?([^"]*\\s)?${rel}(\\s[^"]*)?"?`, 'i')
   for (const part of header?.split(',') ?? []) {
     const match = /<([^>]*)>\s*;(.*)/.exec(part)
-    if (match?.[2] && /rel\s*=\s*"?([^"]*\s)?webmention(\s[^"]*)?"?/i.test(match[2])) {
+    if (match?.[2] && relPattern.test(match[2])) {
       return new URL(match[1] ?? '', base).href
     }
   }
@@ -11,10 +12,15 @@ function linkHeaderEndpoint(header: string | null, base: string): string | undef
 }
 
 /** Webmention endpoint discovery: https://www.w3.org/TR/webmention/#sender-discovers-receiver-webmention-endpoint */
-export async function discoverEndpoint(target: string, fetchFn: typeof fetch = fetch) {
+export function discoverEndpoint(target: string, fetchFn: typeof fetch = fetch) {
+  return discoverRel(target, 'webmention', fetchFn)
+}
+
+/** The first `rel` link of a page, from its `Link` header or HTML. */
+export async function discoverRel(target: string, rel: string, fetchFn: typeof fetch) {
   const response = await fetchFn(target, { redirect: 'follow' })
   const base = response.url || target
-  const fromHeader = linkHeaderEndpoint(response.headers.get('link'), base)
+  const fromHeader = linkHeaderEndpoint(response.headers.get('link'), base, rel)
   if (fromHeader) {
     await response.body?.cancel()
     return fromHeader
@@ -24,7 +30,7 @@ export async function discoverEndpoint(target: string, fetchFn: typeof fetch = f
     return undefined
   }
   const { rels } = mf2(await response.text(), { baseUrl: base })
-  const endpoint = rels.webmention?.[0]
+  const endpoint = rels[rel]?.[0]
   return endpoint === undefined ? undefined : new URL(endpoint, base).href
 }
 

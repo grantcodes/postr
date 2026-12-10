@@ -21,7 +21,7 @@ const postr = createPostr({
   siteUrl: 'https://example.com',
   endpointUrl: 'https://example.com/micropub',
   database: './postr.db',
-  auth: { tokenEndpoint: 'https://tokens.indieauth.com/token' },
+  auth: { discover: true },
   media: { dir: './media', url: 'https://example.com/media' },
 })
 
@@ -78,12 +78,23 @@ To build an Astro site from your posts, use the [Astro content loaders](./astro.
 
 ### Authentication
 
-| `auth` option       | Description                                                                                   |
-| ------------------- | --------------------------------------------------------------------------------------------- |
-| `tokenEndpoint`     | Verify bearer tokens with an IndieAuth token endpoint. The token's `me` must match `siteUrl`. |
-| `verify(token)`     | Custom verification, e.g. token introspection. Return `{ me, scope: string[] }` or `null`.    |
-| `dangerousToken`    | A fixed token accepted with every scope. For development and tests.                           |
-| `dangerousAllowAll` | Accept every request. For local development only.                                             |
+| `auth` option           | Description                                                                                                                             |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `discover`              | Find the authorization server from the `rel="indieauth-metadata"` link on `siteUrl`.                                                    |
+| `issuer`                | The authorization server's issuer, e.g. `https://indiekey.id/s/SITE_ID/`, instead of `discover`.                                        |
+| `introspectionEndpoint` | Verify tokens by introspection (RFC 7662). Defaults to the server metadata's `introspection_endpoint` when `introspectionToken` is set. |
+| `introspectionToken`    | Credential sent as `Authorization: Bearer` to the introspection endpoint.                                                               |
+| `tokenEndpoint`         | Legacy check: `GET` an IndieAuth token endpoint with the token, as tokens.indieauth.com did.                                            |
+| `verify(token)`         | Custom verification. Return `{ me, scope: string[] }` or `null`.                                                                        |
+| `dangerousToken`        | A fixed token accepted with every scope. For development and tests.                                                                     |
+| `dangerousAllowAll`     | Accept every request. For local development only.                                                                                       |
+
+A token is checked by the first that applies: `verify`, introspection, a JWT access token
+verified against the server metadata's `jwks_uri` (`iss` is the issuer, `aud` is `endpointUrl` or
+`siteUrl`, `exp` has not passed), then `tokenEndpoint`. With `discover` or `issuer` alone, JWT
+access tokens such as IndieKey's are verified locally with no credential; add `introspectionToken`
+to ask the server instead, which also catches revoked tokens. The token's `me` must match
+`siteUrl`, and a token that cannot be verified, for any reason, is answered with `403 forbidden`.
 
 Scopes: `create` (or `post`) to create and upload media, `update`, `delete`, and `undelete`
 (or `create`).
