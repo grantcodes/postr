@@ -33,8 +33,8 @@
   },
   "devDependencies": {
     "@postr/core": "workspace:^",
-    "@types/node": "^26.6.11",
-    "astro": "^7.4.14",
+    "@types/node": "^26.6.12",
+    "astro": "^7.5.1",
     "typescript": "^7.0.2"
   },
   "peerDependencies": {
