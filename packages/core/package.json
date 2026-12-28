@@ -36,7 +36,7 @@
     "@sindresorhus/slugify": "^4.0.1",
     "drizzle-orm": "1.0.0-rc.5",
     "file-type": "^22.3.0",
-    "hono": "^4.13.23",
+    "hono": "^4.13.28",
     "jose": "^6.3.1",
     "linkedom": "^0.18.15",
     "marked": "^18.4.1",
