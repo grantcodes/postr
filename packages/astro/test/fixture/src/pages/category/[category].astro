@@ -14,5 +14,9 @@ const { posts } = Astro.props
 ---
 
 <ul>
-  {posts.map((post) => <li><a href={post.data.path}>{post.data.path}</a></li>)}
+  {posts.map((post) => (
+    <li>
+      <a href={post.data.path}>{post.data.path}</a>
+    </li>
+  ))}
 </ul>

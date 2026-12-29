@@ -86,7 +86,9 @@ import { getLiveCollection, getLiveEntry } from 'astro:content'
 
 const { entries } = await getLiveCollection('posts', { postType: 'note', limit: 20, offset: 0 })
 const { entry } = await getLiveEntry('posts', { url: 'https://example.com/2026/06/04/hello' })
-const { entries: results } = await getLiveCollection('posts', { search: Astro.url.searchParams.get('q') ?? '' })
+const { entries: results } = await getLiveCollection('posts', {
+  search: Astro.url.searchParams.get('q') ?? '',
+})
 ---
 ```
 
@@ -184,7 +186,11 @@ const url = entry.data.bookmarkOf[0]
 const oembed = entry.data.references[url]?.properties.oembed?.[0] as { html?: string } | undefined
 ---
 
-{oembed?.html && trusted.has(new URL(url).hostname) ? <Fragment set:html={oembed.html} /> : <a href={url}>{url}</a>}
+{oembed?.html && trusted.has(new URL(url).hostname) ? (
+  <Fragment set:html={oembed.html} />
+) : (
+  <a href={url}>{url}</a>
+)}
 ```
 
 Posts with content have rendered HTML, so `render(entry)` and `<Content />` work.
@@ -216,7 +222,11 @@ const posts = (await getCollection('posts')).sort(
 ---
 
 <ul>
-  {posts.map((post) => <li><a href={post.data.path}>{post.data.name ?? post.data.content?.text}</a></li>)}
+  {posts.map((post) => (
+    <li>
+      <a href={post.data.path}>{post.data.name ?? post.data.content?.text}</a>
+    </li>
+  ))}
 </ul>
 ```
 
@@ -281,10 +291,12 @@ Otherwise use a plain `<img>`. Photos in postr's local media store have `width`,
   alt={photo.alt ?? ''}
   width={photo.width}
   height={photo.height}
-  srcset={Object.values(photo.sizes ?? {})
-    .map((size) => `${size.url} ${size.width}w`)
-    .concat(photo.width ? [`${photo.url} ${photo.width}w`] : [])
-    .join(', ') || undefined}
+  srcset={
+    Object.values(photo.sizes ?? {})
+      .map((size) => `${size.url} ${size.width}w`)
+      .concat(photo.width ? [`${photo.url} ${photo.width}w`] : [])
+      .join(', ') || undefined
+  }
   sizes="(min-width: 60rem) 60rem, 100vw"
 />
 ```

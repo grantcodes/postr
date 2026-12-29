@@ -7,5 +7,9 @@ const posts = (await getCollection('posts')).sort(
 ---
 
 <ul>
-  {posts.map((post) => <li><a href={post.data.path}>{post.data.name ?? post.data.content?.text}</a></li>)}
+  {posts.map((post) => (
+    <li>
+      <a href={post.data.path}>{post.data.name ?? post.data.content?.text}</a>
+    </li>
+  ))}
 </ul>
