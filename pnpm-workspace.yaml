@@ -18,3 +18,9 @@ overrides:
   # svgo 4.1 (via astro) still asks for css-what 7, which has advisories fixed
   # only in 8.1; 8.0's one breaking change is ESM-only, with the same exports.
   css-what@<8.1.0: ^8.1.0
+  # microformats-parser still asks for parse5 7, which has advisories fixed
+  # only in 8.1.1; 8.0's one breaking change is ESM-only.
+  microformats-parser>parse5: ^8.1.1
+  # linkedom pins htmlparser2 10, which asks for domutils 3; the fixes are only
+  # in 4.1. htmlparser2 only re-exports domutils, which linkedom never calls.
+  htmlparser2@10>domutils: ^4.1.2
